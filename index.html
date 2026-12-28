@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tagara Coffee</title>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><a class="logo" href="#">Tagara Coffee</a>
+<nav><a href="#menu">Menu</a><a href="#mood">Mood</a><a href="#galeri">Galeri</a><a href="#lokasi">Lokasi</a></nav>
+<a class="btn" href="#menu">Pesan sekarang</a></header>
+
+<main>
+<section class="hero">
+ <div><h1>Kopi enak, tanpa ribet.</h1>
+ <p class="hand">Duduk dulu, biar kami yang seduh.</p>
+ <p>Biji kopi pilihan, kue hangat, dan kursi dekat jendela untukmu.</p>
+ <a class="btn" href="#menu">Lihat menu</a> <a class="btn ghost" href="#lokasi">Cari kedai kami</a></div>
+ <div class="arch"><img class="float" src="assets/cup.svg" alt="Gelas kopi Tagara"></div>
+</section>
+
+<div class="tape" aria-hidden="true"><div></div></div>
+
+<section id="menu"><h2>Menu andalan</h2>
+ <div class="tabs"><button class="on" data-tab="panas">Panas</button><button data-tab="dingin">Dingin</button><button data-tab="kue">Kue</button></div>
+ <div class="cards"></div></section>
+
+<section id="mood" class="split"><div><h2>Lagi mood apa?</h2><p>Pilih perasaanmu, kami carikan minumannya.</p>
+ <div class="chips"><button>Ngantuk</button><button>Fokus</button><button>Butuh peluk</button><button>Lapar</button></div>
+ <button class="btn ghost" id="surprise">Kejutkan aku</button></div>
+ <article class="match" aria-live="polite"><img src="assets/iced.svg" alt=""><h3>Es Kopi Susu</h3><p>Pilih mood untuk melihat rekomendasi.</p></article></section>
+
+<section id="galeri"><h2>Betah di pojokan</h2><button class="btn ghost" id="shuffle">Acak foto</button>
+ <div class="photos">
+ <figure><img src="assets/photo.svg" alt="Seduhan"><figcaption>diseduh pelan</figcaption></figure>
+ <figure><img src="assets/photo.svg" alt="Kursi jendela"><figcaption>kursi favorit</figcaption></figure>
+ <figure><img src="assets/photo.svg" alt="Teras"><figcaption>sore di teras</figcaption></figure></div></section>
+
+<section id="lokasi" class="split"><div class="arch"><img src="assets/photo.svg" alt="Tampak depan kedai"></div>
+ <div><h2>Mampir, yuk.</h2><p>Alamat: [isi alamat kedai]</p><p>Senin–Jumat: [jam buka]<br>Sabtu–Minggu: [jam buka]</p>
+ <a class="btn" href="https://maps.google.com" target="_blank" rel="noopener">Petunjuk arah</a></div></section>
+</main>
+
+<footer><h2>Gabung Klub Tagara</h2><p>Kabar menu baru, langsung ke emailmu.</p>
+ <form><input type="email" required placeholder="nama@email.com" aria-label="Email"><button class="btn">Gabung</button></form>
+ <small>© 2026 Tagara Coffee</small></footer>
+<div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
+</body></html>

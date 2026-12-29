@@ -6,7 +6,8 @@
 <link rel="stylesheet" href="style.css">
 </head><body>
 <header><a class="logo" href="#">Tagara Coffee</a>
-<nav><a href="#menu">Menu</a><a href="#mood">Mood</a><a href="#galeri">Galeri</a><a href="#lokasi">Lokasi</a></nav>
+<button id="burger" class="btn ghost" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav"><a href="#menu">Menu</a><a href="#mood">Mood</a><a href="#galeri">Galeri</a><a href="#lokasi">Lokasi</a></nav>
 <a class="btn" href="#menu">Pesan sekarang</a></header>
 
 <main>
@@ -21,11 +22,11 @@
 <div class="tape" aria-hidden="true"><div></div></div>
 
 <section id="menu"><h2>Menu andalan</h2>
- <div class="tabs"><button class="on" data-tab="panas">Panas</button><button data-tab="dingin">Dingin</button><button data-tab="kue">Kue</button></div>
+ <div class="tabs"><button class="on" aria-pressed="true" data-tab="panas">Panas</button><button aria-pressed="false" data-tab="dingin">Dingin</button><button aria-pressed="false" data-tab="kue">Kue</button></div>
  <div class="cards"></div></section>
 
 <section id="mood" class="split"><div><h2>Lagi mood apa?</h2><p>Pilih perasaanmu, kami carikan minumannya.</p>
- <div class="chips"><button>Ngantuk</button><button>Fokus</button><button>Butuh peluk</button><button>Lapar</button></div>
+ <div class="chips"><button aria-pressed="false">Ngantuk</button><button aria-pressed="false">Fokus</button><button aria-pressed="false">Butuh peluk</button><button aria-pressed="false">Lapar</button></div>
  <button class="btn ghost" id="surprise">Kejutkan aku</button></div>
  <article class="match" aria-live="polite"><img src="assets/iced.svg" alt=""><h3>Es Kopi Susu</h3><p>Pilih mood untuk melihat rekomendasi.</p></article></section>
 

@@ -18,7 +18,7 @@ function show(tab){
 }
 show('panas');
 $$('.tabs button').forEach(b => b.onclick = () => {
-  $$('.tabs button').forEach(x => x.classList.toggle('on', x===b));
+  $$('.tabs button').forEach(x => { x.classList.toggle('on', x===b); x.setAttribute('aria-pressed', x===b); });
   if(motion) gsap.to('.cards', { opacity:0, y:10, duration:0.2, onComplete:()=>{
     show(b.dataset.tab);
     gsap.to('.cards', { opacity:1, y:0, duration:0.3 });
@@ -30,7 +30,7 @@ const moods = [['Cold Brew','Biar mata langsung melek.','iced'],['Kopi Tubruk','
 const chips = $$('.chips button');
 function pick(i){
   const [n,d,img]=moods[i];
-  chips.forEach((c,j)=>c.classList.toggle('on',i===j));
+  chips.forEach((c,j)=>{ c.classList.toggle('on',i===j); c.setAttribute('aria-pressed',i===j); });
   $('.match').innerHTML=`<img src="assets/${img}.svg" alt=""><h3>${n}</h3><p>${d}</p>`;
   pop($$('.match > *'));
 }
@@ -40,6 +40,12 @@ $('#surprise').onclick=()=>pick(Math.floor(Math.random()*moods.length));
 $('#shuffle').onclick=()=>{ const box=$('.photos'); box.append(box.firstElementChild); pop($$('figure')); };
 $('form').onsubmit=e=>{ e.preventDefault(); toast('Contoh saja: email belum disimpan.'); e.target.reset(); };
 $('.tape div').textContent = 'Kopi susu ● Cold brew ● Croissant ● Biji pilihan ● '.repeat(8);
+
+const burger=$('#burger'), nav=$('#nav');
+const setNav = open => { nav.classList.toggle('open',open); burger.setAttribute('aria-expanded',open); };
+burger.onclick = () => setNav(!nav.classList.contains('open'));
+nav.onclick = e => { if(e.target.matches('a')) setNav(false); };
+addEventListener('keydown', e => { if(e.key==='Escape') setNav(false); });
 
 if (motion) {
   gsap.from('.hero > div:first-child > *', {y:40, opacity:0, stagger:.12});

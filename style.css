@@ -53,3 +53,26 @@ footer :focus-visible{outline-color:var(--ink)}
 @media(max-width:480px){h1{font-size:2.5rem}h2{font-size:1.8rem}.btn,.tabs button,.chips button{width:100%;text-align:center;justify-content:center}.tabs,.chips{justify-content:center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:480px){header{gap:8px}header .logo{width:100%}header .btn{width:auto;padding:6px 16px}}
+
+/* Penyempurnaan tampilan */
+html,body{overflow-x:clip}
+body,#menu,#lokasi{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22140%22%20height%3D%22140%22%20fill%3D%22none%22%20stroke%3D%22%234a2a18%22%20stroke-opacity%3D%22.08%22%20stroke-width%3D%222%22%3E%3Cg%20transform%3D%22translate%2835%2035%29%20rotate%2835%29%22%3E%3Cellipse%20rx%3D%2211%22%20ry%3D%2217%22/%3E%3Cpath%20d%3D%22M0-16C-8-5%208%205%200%2016%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28105%20105%29%20rotate%28-25%29%22%3E%3Cellipse%20rx%3D%2211%22%20ry%3D%2217%22/%3E%3Cpath%20d%3D%22M0-16C-8-5%208%205%200%2016%22/%3E%3C/g%3E%3C/svg%3E")}
+section,footer{padding-inline:max(6%,calc((100% - 1120px)/2))}
+header{padding-inline:max(6%,calc((100% - 1120px)/2));border-bottom:1px solid #2b21171a}
+.hero{min-height:calc(100svh - 80px);padding-block:40px}
+.hero h1{margin-bottom:12px;text-wrap:balance}
+.hero .btn{margin:0 10px 12px 0}
+.arch{box-shadow:12px 14px 0 var(--amber)}
+.eyebrow{margin-bottom:0;rotate:-2deg;width:fit-content}
+#menu,#galeri{text-align:center}
+#menu .eyebrow,#galeri .eyebrow{margin-inline:auto}
+#galeri>.btn{margin-inline:auto}
+.tabs{justify-content:center}
+.card{display:flex;flex-direction:column;align-items:center;box-shadow:0 8px 24px #2b211714}
+.card .btn{margin-top:auto}
+.match{box-shadow:0 14px 34px #2b21171f}
+footer{text-align:center}
+footer p{margin-inline:auto}
+form{justify-content:center}
+@media(max-width:768px){.hero{min-height:0}.hero .btn{margin:0 0 12px}.eyebrow{margin-inline:auto}header{padding-inline:5%}section,footer{padding-inline:5%}}
+@media(max-width:480px){.tabs button,.chips button{width:auto;padding:8px 18px}}

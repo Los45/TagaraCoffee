@@ -17,7 +17,13 @@ function show(tab){
   pop($$('.card'));
 }
 show('panas');
-$$('.tabs button').forEach(b => b.onclick = () => { $$('.tabs button').forEach(x => x.classList.toggle('on', x===b)); show(b.dataset.tab); });
+$$('.tabs button').forEach(b => b.onclick = () => {
+  $$('.tabs button').forEach(x => x.classList.toggle('on', x===b));
+  if(motion) gsap.to('.cards', { opacity:0, y:10, duration:0.2, onComplete:()=>{
+    show(b.dataset.tab);
+    gsap.to('.cards', { opacity:1, y:0, duration:0.3 });
+  }}); else show(b.dataset.tab);
+});
 $('.cards').onclick = e => { const n=e.target.dataset.add; if(n) toast(`${n} ditambahkan (${++count} item)`); };
 
 const moods = [['Cold Brew','Biar mata langsung melek.','iced'],['Kopi Tubruk','Pekat, teman kerja serius.','latte'],['Latte Tagara','Hangat dan lembut.','latte'],['Croissant','Isi perut dulu.','bake']];
@@ -38,13 +44,27 @@ $('.tape div').textContent = 'Kopi susu ● Cold brew ● Croissant ● Biji pil
 if (motion) {
   gsap.from('.hero > div:first-child > *', {y:40, opacity:0, stagger:.12});
   gsap.to('.float', {y:-18, rotation:3, duration:2, repeat:-1, yoyo:true, ease:'sine.inOut'});
+  $$('.btn, .chips button').forEach(b => {
+    b.onmouseenter = () => gsap.to(b, {scale:1.05, duration:0.2});
+    b.onmouseleave = () => gsap.to(b, {scale:1, duration:0.2});
+  });
   if (window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
-    $$('h2').forEach(h => gsap.from(h, {x:-60, opacity:0, scrollTrigger:{trigger:h, start:'top 90%'}}));
+    gsap.to('.hero .arch', {yPercent:20, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
+    $$('section').forEach(sec => {
+      gsap.from(sec.querySelectorAll('h2, .cards, .split > div, figure'), {
+        y:40, opacity:0, duration:0.8, stagger:0.15,
+        scrollTrigger:{trigger:sec, start:'top 85%', once:true}
+      });
+    });
   }
   // Tombol "magnet" mengikuti kursor
   $$('.hero .btn, header .btn').forEach(b => {
-    b.onpointermove = e => { const r=b.getBoundingClientRect(); gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.25, y:(e.clientY-r.top-r.height/2)*.4}); };
+    b.onpointermove = e => {
+      if (e.pointerType === 'touch') return;
+      const r=b.getBoundingClientRect();
+      gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.25, y:(e.clientY-r.top-r.height/2)*.4});
+    };
     b.onpointerleave = () => gsap.to(b,{x:0,y:0,ease:'elastic.out(1,.4)'});
   });
 }

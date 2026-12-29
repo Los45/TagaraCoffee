@@ -11,9 +11,8 @@ const pop = el => motion && gsap.from(el, {scale:.85, y:20, opacity:0, stagger:.
 let timer;
 function toast(text){ const t=$('#toast'); t.textContent=text; t.classList.add('show'); clearTimeout(timer); timer=setTimeout(()=>t.classList.remove('show'),2500); }
 
-let count = 0;
 function show(tab){
-  $('.cards').innerHTML = menu[tab].map(([n,d,h,img]) => `<article class="card"><img src="assets/${img}.svg" alt="${n}"><h3>${n}</h3><p>${d}<br><b>${h}</b></p><button class="btn" data-add="${n}">Tambah</button></article>`).join('');
+  $('.cards').innerHTML = menu[tab].map(([n,d,h,img]) => `<article class="card"><img src="assets/${img}.svg" alt="${n}"><h3>${n}</h3><p>${d}<br><b>${h}</b></p></article>`).join('');
   pop($$('.card'));
 }
 show('panas');
@@ -24,7 +23,6 @@ $$('.tabs button').forEach(b => b.onclick = () => {
     gsap.to('.cards', { opacity:1, y:0, duration:0.3 });
   }}); else show(b.dataset.tab);
 });
-$('.cards').onclick = e => { const n=e.target.dataset.add; if(n) toast(`${n} ditambahkan (${++count} item)`); };
 
 const moods = [['Cold Brew','Biar mata langsung melek.','iced'],['Kopi Tubruk','Pekat, teman kerja serius.','latte'],['Latte Tagara','Hangat dan lembut.','latte'],['Croissant','Isi perut dulu.','bake']];
 const chips = $$('.chips button');
@@ -42,7 +40,7 @@ $('form').onsubmit=e=>{ e.preventDefault(); toast('Contoh saja: email belum disi
 $('.tape div').textContent = 'Kopi susu ● Cold brew ● Croissant ● Biji pilihan ● '.repeat(8);
 
 const burger=$('#burger'), nav=$('#nav');
-const setNav = open => { nav.classList.toggle('open',open); burger.setAttribute('aria-expanded',open); };
+const setNav = open => { nav.classList.toggle('open',open); burger.setAttribute('aria-expanded',open); burger.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu'); };
 burger.onclick = () => setNav(!nav.classList.contains('open'));
 nav.onclick = e => { if(e.target.matches('a')) setNav(false); };
 addEventListener('keydown', e => { if(e.key==='Escape') setNav(false); });

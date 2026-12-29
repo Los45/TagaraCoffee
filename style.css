@@ -49,10 +49,10 @@ input{padding:12px 20px;border-radius:99px;border:0;background:var(--white);min-
 #burger{display:none}
 footer :focus-visible{outline-color:var(--ink)}
 @media(max-width:1024px){section,footer{padding:60px 5%}.hero,.split{gap:32px}}
-@media(max-width:768px){header{padding:12px 5%}header{flex-wrap:wrap}#burger{display:inline-block}nav{display:none;order:3;width:100%;flex-direction:column;gap:8px}nav.open{display:flex}.hero,.split{grid-template-columns:1fr;text-align:center;gap:40px}.hero div:first-child{order:2}.hero .arch{order:1;max-width:320px;padding:40px 20px 10px}.split .arch{max-width:320px;margin-inline:auto}p{max-width:100%}.cards{grid-template-columns:1fr}.photos{gap:16px}figure{width:100%;max-width:280px;rotate:0deg!important}form{flex-direction:column}input{width:100%;min-width:100%}}
+@media(max-width:768px){header{padding:12px 5%}header{flex-wrap:wrap}#burger{display:inline-block}.hero,.split{grid-template-columns:1fr;text-align:center;gap:40px}.hero div:first-child{order:2}.hero .arch{order:1;max-width:320px;padding:40px 20px 10px}.split .arch{max-width:320px;margin-inline:auto}p{max-width:100%}.cards{grid-template-columns:1fr}.photos{gap:16px}figure{width:100%;max-width:280px;rotate:0deg!important}form{flex-direction:column}input{width:100%;min-width:100%}}
 @media(max-width:480px){h1{font-size:2.5rem}h2{font-size:1.8rem}.btn,.tabs button,.chips button{width:100%;text-align:center;justify-content:center}.tabs,.chips{justify-content:center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(max-width:480px){header{gap:8px}header .logo{width:100%}header .btn{width:auto;padding:6px 16px}}
+@media(max-width:480px){header{gap:8px}}
 
 /* Penyempurnaan tampilan */
 html,body{overflow-x:clip}
@@ -76,3 +76,17 @@ footer p{margin-inline:auto}
 form{justify-content:center}
 @media(max-width:768px){.hero{min-height:0}.hero .btn{margin:0 0 12px}.eyebrow{margin-inline:auto}header{padding-inline:5%}section,footer{padding-inline:5%}}
 @media(max-width:480px){.tabs button,.chips button{width:auto;padding:8px 18px}}
+
+/* Navbar */
+html{scroll-padding-top:72px}
+header{flex-wrap:nowrap;min-height:68px}
+.i-x{display:none}
+#burger[aria-expanded="true"] .i-x{display:inline}
+#burger[aria-expanded="true"] .i-bars{display:none}
+@media(min-width:769px){header nav{margin-left:auto}}
+@media(max-width:768px){
+#burger{display:flex;background:none;border:0;padding:10px;margin-right:-10px;cursor:pointer;color:var(--ink)}
+header nav{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:8px 24px;background:var(--cream);border-bottom:2px solid #2b211726;box-shadow:0 12px 20px #2b21171f;opacity:0;visibility:hidden;translate:0 -8px;transition:opacity .25s,translate .25s,visibility .25s}
+header nav.open{opacity:1;visibility:visible;translate:0 0}
+nav a{padding:12px 0;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+}
